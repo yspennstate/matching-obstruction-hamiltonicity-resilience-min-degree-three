@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "method": "exact blossom matching on the incidence gadget",
+  "witness_matching_deletions_checked": 8,
+  "gadget_graphs_exhausted": 1024,
+  "symbolic": {
+    "gamma": "27*a**4/b**3",
+    "disjoint_minus_EX_squared_linear_coefficient": "729*a**8*(18/b - 16/a)/b**6",
+    "finite_variance_bounds_checked": 1249
+  },
+  "uniformity": {
+    "n": 6,
+    "m": 10,
+    "graphs": 537,
+    "degree_multisets": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ]
+    ]
+  }
+}

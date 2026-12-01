@@ -1,0 +1,296 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={A matching obstruction to Hamiltonicity resilience in minimum-degree-three graphs},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Zero uniform integer local Hamiltonicity resilience for uniform simple graphs with cn edges and minimum degree at least three}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+
+\title[Matching obstruction to min-degree-three resilience]{A matching obstruction to Hamiltonicity resilience in minimum-degree-three graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 05C45, 05C70}
+\keywords{Local resilience, Hamiltonicity, minimum degree three, configuration model, truncated Poisson degrees, spanning 2-factor}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be drawn uniformly from the set $\mathcal{G}^{\ge 3}_{n, m}$ of labelled simple graphs on $n$ vertices with $m = \lfloor c n \rfloor$ edges and minimum degree at least $3$, where $c > 3/2$ is fixed (or $c = 3/2$ along even $n$). We prove that with high probability $G$ contains a three-edge matching $M$ whose deletion preserves minimum degree at least $2$ yet destroys every spanning $2$-factor, and hence every Hamilton cycle. Consequently, whenever $G$ is Hamiltonian with high probability, its uniform integer local Hamiltonicity resilience $R(G)$ equals $0$ with high probability. The proof combines a ten-vertex degree-three forced-edge gadget with second-moment counting in the truncated-Poisson configuration model and simplicity conditioning.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+Let $\mathcal{G}^{\ge 3}_{n, m}$ denote the set of simple labelled graphs on $[n] = \{1, \dots, n\}$ with $m$ edges and minimum degree at least $3$. All limits below are as $n \to \infty$, and an event holds \emph{with high probability} if its probability tends to $1$. For a Hamiltonian graph $F$, define its uniform integer local Hamiltonicity resilience by
+\[
+R(F) = \max\bigl\{r \in \Z_{\ge 0} : F - H \text{ is Hamiltonian for every spanning } H \subseteq F \text{ with } \Delta(H) \le r\bigr\},
+\]
+setting $R(F) = -1$ if $F$ is not Hamiltonian. Thus $R(F) = 0$ means that $F$ is Hamiltonian yet deleting some single matching ($\Delta(H) \le 1$) destroys Hamiltonicity.
+
+\begin{theorem}[Zero uniform local Hamiltonicity resilience]\label{thm:main}
+Fix $c > 3/2$, set $m = \lfloor c n \rfloor$, and let $G$ be uniform in $\mathcal{G}^{\ge 3}_{n, m}$. With high probability there exists a matching $M \subseteq E(G)$ of size $|M| = 3$ such that $\delta(G - M) \ge 2$ and $G - M$ contains no spanning $2$-factor (and therefore no Hamilton cycle). The same conclusion holds for $c = 3/2$ along even $n$. Consequently, whenever $\PP(G \text{ is Hamiltonian}) \to 1$,
+\[
+\PP\bigl(R(G) = 0\bigr) \longrightarrow 1.
+\]
+\end{theorem}
+
+For $c < 3/2$, $\mathcal{G}^{\ge 3}_{n, m}$ is eventually empty; at $c = 3/2$, it is empty for odd $n$ and is the uniform random cubic graph for even $n$. Problem~5 in Section~2.4 of Frieze's survey~\cite{Frieze2026} asks about the local resilience of $\mathcal{G}^{\ge 3}_{n, m}$ under the same uniform maximum-degree deletion convention. Anastos and Frieze~\cite[Theorem~1.1]{AF2020} proved that $\mathcal{G}^{\ge 3}_{n, m}$ is Hamiltonian with high probability for fixed $c > 2.662\ldots$ (improving $c \ge 10$), and recalled the classical cubic case. In other models, Montgomery~\cite{Montgomery2019} proved proportional $(1/2 - \varepsilon)$-resilience for the unconditioned random graph process at minimum degree $2$, while Condon, Espuny D\'iaz, Gir\~ao, K\"uhn, and Osthus~\cite[Theorems~1.2 and~1.3]{CEGKO2021} established $(1/2 - \varepsilon)d$-resilience for random $d$-regular graphs of large degree $d$ and noted non-resilience at deletion degree $(d - 1)/2$ for fixed odd $d \ge 3$ (covering the cubic case). The forced-edge degree-two obstruction appears in Llagostera, L\'opez, and Comas~\cite[Proposition~2.1]{LLC2021}, truncated-Poisson degrees for $\mathcal{G}^{\ge 3}_{n, m}$ are standard~\cite[Lemma~3.1]{AF2020}, and configuration-model simplicity follows Janson~\cite{Janson2009}. Building on these tools, Theorem~\ref{thm:main} settles the uniform integer local resilience of $\mathcal{G}^{\ge 3}_{n, m}$ for every fixed $c > 3/2$ (and $c = 3/2$ on even $n$) by exhibiting a linear density of clean ten-vertex forced-edge gadgets.
+
+Intuitively, why does even a single matching deletion defeat Hamiltonicity across every fixed density $c > 3/2$? Because the minimum degree constraint $\delta \ge 3$ leaves a positive fraction $p_3(c) > 0$ of vertices of exact degree $3$, a random simple graph in $\mathcal{G}^{\ge 3}_{n, m}$ contains $\Theta(n)$ ``clean centers'': a degree-$3$ vertex $v$ whose three neighbors $u_1, u_2, u_3$ all have degree $3$ and send their six outward edges to six distinct vertices outside $\{v, u_1, u_2, u_3\}$. Deleting one outward edge from each $u_i$ forms a three-edge matching $M$ that keeps every degree at least $2$, yet lowers every $u_i$ to degree $2$; any spanning $2$-factor would then be forced to use all three edges $v u_1, v u_2, v u_3$, giving $v$ degree $3$ in a $2$-factor—a contradiction.
+
+Section~\ref{sec:forcing} proves the deterministic ten-vertex obstruction and shows via $K_4$ why distinctness of all ten vertices is essential. Section~\ref{sec:degrees} constructs the conditioned truncated-Poisson degree law and verifies exact uniformity after simplicity conditioning. Section~\ref{sec:simple} gives a self-contained factorial-moment proof of positive simplicity probability. Section~\ref{sec:count} proves concentration of the clean-center count $Y / n \xrightarrow{\PP} 27 p_3^4 / (2c)^3 > 0$ and completes Theorem~\ref{thm:main}. Section~\ref{sec:checks} summarizes exact finite enumerations, conditioned sampling diagnostics, and open questions.
+
+\section{The deterministic clean-center obstruction}\label{sec:forcing}
+
+\begin{lemma}[Forced-edge matching obstruction]\label{lem:forcing}
+Let $F$ be a simple graph with $\delta(F) \ge 3$. Suppose $F$ contains ten distinct vertices $v, u_1, u_2, u_3, x_1, y_1, x_2, y_2, x_3, y_3$ such that $N_F(v) = \{u_1, u_2, u_3\}$ and $N_F(u_i) = \{v, x_i, y_i\}$ for $i \in \{1, 2, 3\}$. Then for any choice $z_i \in \{x_i, y_i\}$ ($i = 1, 2, 3$), the three-edge set $M = \{u_1 z_1, u_2 z_2, u_3 z_3\}$ is a matching satisfying $\delta(F - M) \ge 2$ such that $F - M$ has no spanning $2$-factor.
+\end{lemma}
+
+\begin{proof}
+Because $u_1, u_2, u_3, z_1, z_2, z_3$ are six distinct vertices, $M$ is a matching, so every vertex loses at most one incident edge and $\delta(F - M) \ge 2$. Moreover, each $u_i$ has degree $2$ in $F - M$, so every spanning $2$-factor of $F - M$ must contain both edges incident to $u_i$, and in particular must contain all three edges $v u_1, v u_2, v u_3$. That forces $v$ to have degree at least $3$ in the $2$-factor, impossible.
+\end{proof}
+
+We call a vertex $v$ satisfying the ten-distinct-vertices condition of Lemma~\ref{lem:forcing} a \emph{clean center}. Edges among the six outward vertices $\{x_i, y_i\}$ and to the rest of $F$ are unrestricted. Requiring ten distinct vertices cannot be dropped: in $K_4$, every vertex has three degree-$3$ neighbors, yet deleting any of its $10$ matchings leaves a Hamiltonian graph (Figure~\ref{fig:gadget}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_clean_center_gadget.pdf}
+\caption{Clean-center obstruction and scope check. (a) Explicit Hamiltonian $10$-vertex, $24$-edge witness with $N(v) = \{u_1, u_2, u_3\}$, $N(u_i) = \{v, x_i, y_i\}$, and all $15$ edges among the six outward vertices; deleting the dashed matching leaves $\delta = 2$ and forces all three bold edges $v u_i$ into any $2$-factor. (b) In $K_4$, every matching deletion preserves Hamiltonicity, showing why the ten-distinct-vertices hypothesis is necessary.}
+\label{fig:gadget}
+\end{figure}
+
+\section{Truncated Poisson degrees and exact uniformity}\label{sec:degrees}
+
+For $j \ge 0$, write $f_j(z) = \sum_{k \ge j} z^k / k!$. For fixed $c > 3/2$, let $\lambda > 0$ be the unique positive solution of
+\begin{equation}\label{eq:lambda}
+\mu := 2 c = \frac{\lambda f_2(\lambda)}{f_3(\lambda)}, \qquad \PP(D = k) = \frac{\lambda^k}{k!\, f_3(\lambda)} \quad (k \ge 3).
+\end{equation}
+Uniqueness and existence hold because $\EE[D] = \lambda f_2(\lambda)/f_3(\lambda)$ is continuous, satisfies $\frac{d}{d\lambda}\EE[D] = \Var(D)/\lambda > 0$, tends to $3$ as $\lambda \downarrow 0$, and tends to $\infty$ as $\lambda \to \infty$. Set
+\begin{equation}\label{eq:constants}
+p_3 = \PP(D = 3) = \frac{\lambda^3}{6 f_3(\lambda)} > 0, \qquad \nu = \frac{\EE[D(D - 1)]}{\mu} = \frac{\lambda f_1(\lambda)}{f_2(\lambda)} < \infty.
+\end{equation}
+
+\begin{lemma}[Conditioned degrees and exact uniform sampling]\label{lem:degrees}
+Let $D_1, \dots, D_n$ be i.i.d.\ copies of $D$ from~\eqref{eq:lambda}, conditioned on $\sum_{i = 1}^n D_i = L := 2\lfloor c n \rfloor$. Let $N = \#\{i : D_i = 3\}$. Then with conditional probability tending to $1$,
+\begin{equation}\label{eq:gooddegrees}
+\frac{N}{n} \longrightarrow p_3, \qquad \frac{1}{n} \sum_{i = 1}^n D_i(D_i - 1) \longrightarrow \EE[D(D - 1)], \qquad \max_{1 \le i \le n} D_i = O(\log n).
+\end{equation}
+Moreover, pairing the $L$ half-edges uniformly at random and conditioning the resulting multigraph to be simple produces the exact uniform distribution on $\mathcal{G}^{\ge 3}_{n, m}$.
+\end{lemma}
+
+\begin{proof}
+Since $D$ is supported on $\{3, 4, 5, \dots\}$ (lattice span $1$), its characteristic function $\phi(t) = \EE[e^{itD}]$ satisfies $|\phi(t)| < 1$ on $[-\pi, \pi] \setminus \{0\}$ and $e^{-i\mu t}\phi(t) = 1 - \frac{1}{2}\Var(D) t^2 + O(|t|^3)$ near $0$. Because $|L - n\mu| \le 2$, standard Fourier inversion $(2\pi)^{-1} \int_{-\pi}^{\pi} \phi(t)^n e^{-itL}\,dt$ split at $|t| = n^{-2/5}$ gives the local limit estimate
+\begin{equation}\label{eq:lclt}
+\PP\!\left(\sum_{i = 1}^n D_i = L\right) \sim \bigl(2\pi n \Var(D)\bigr)^{-1/2}.
+\end{equation}
+Unconditionally, $D$ has all exponential moments, so Chebyshev's inequality bounds any fixed deviation of $N/n$ or $n^{-1}\sum_i D_i(D_i - 1)$ by $O(1/n)$, and for fixed $t > 0$ and sufficiently large $K$, $\PP(\max_i D_i > K \log n) \le n \EE[e^{tD}] n^{-tK} = o(n^{-1/2})$. Dividing by~\eqref{eq:lclt} keeps all three failure probabilities $o(1)$ after conditioning, proving~\eqref{eq:gooddegrees}.
+
+For exact uniformity, any degree vector $\mathbf{d} = (d_1, \dots, d_n)$ with $d_i \ge 3$ and $\sum d_i = L$ has conditional probability proportional to $\prod_{i = 1}^n \lambda^{d_i} / (d_i!\, f_3(\lambda)) = \lambda^L f_3(\lambda)^{-n} \prod_{i = 1}^n (d_i!)^{-1}$. Each simple labelled graph with degree vector $\mathbf{d}$ arises from exactly $\prod_{i = 1}^n d_i!$ of the $(L - 1)!!$ uniform pairings. The factors $\prod_i d_i!$ cancel identically, assigning every simple graph in $\mathcal{G}^{\ge 3}_{n, m}$ equal probability.
+\end{proof}
+
+\section{Simplicity probability}\label{sec:simple}
+
+Write $D_k(L) = \prod_{j = 0}^{k - 1} (L - 2j - 1)$ and $\fall{a}{k} = a(a - 1)\cdots(a - k + 1)$.
+
+\begin{lemma}[Positive simplicity probability]\label{lem:simple}
+Let deterministic degree sequences $(d_1, \dots, d_n)$ satisfy even $L = \sum_i d_i = \Theta(n)$, $\Delta = \max_i d_i = O(\log n)$, and $L^{-1}\sum_i d_i(d_i - 1) \to \nu < \infty$. Then a uniform pairing of the $L$ half-edges is simple with probability tending to $\exp(-\nu/2 - \nu^2/4) > 0$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ count all loop events (two stubs at one vertex paired) and double-edge events (two stubs at $i$ paired via a specified bijection to two stubs at $j$, $i < j$); simplicity is equivalent to $Z = 0$. Setting $a_i = \binom{d_i}{2}$ and $A = \sum_i a_i$, we have $\sum_i a_i^2 \le n \Delta^4 = O(n \log^4 n) = o(L^2)$, so the expected loop count is $A/(L - 1) \to \nu/2$ and the expected double-edge count is $2\sum_{i < j} a_i a_j / [(L - 1)(L - 3)] \to \nu^2/4$.
+
+For any fixed $k \ge 1$, expand $\EE\fall{Z}{k}$ over ordered $k$-tuples of distinct loop or double-edge events. Vertex-disjoint $k$-tuples involve $e$ distinct pairs occurring with probability $D_e(L)^{-1} = (1 + o(1)) L^{-e}$ and sum to $(\tau)^k + o(1)$, where $\tau = \nu/2 + \nu^2/4$. Any compatible overlapping $k$-tuple forms a multigraph on $v$ vertices with $e$ edges where every component has $e_c \ge v_c$ and at least one component has $e_c > v_c$ (since each event is a $1$- or $2$-cycle and sharing a vertex creates cycle rank at least $2$). Summing over finitely many intersection patterns with $e \le 2k$ contributes $O_k(n^v \Delta^{2e} L^{-e}) = O_k(n^{-1} \log^{4k} n) = o(1)$. Hence $\EE\fall{Z}{k} \to \tau^k$ for every fixed $k$, and Bonferroni's inclusion--exclusion inequalities give $\PP(Z = 0) \to e^{-\tau}$.
+\end{proof}
+
+By a standard subsequence argument, Lemma~\ref{lem:simple} transfers to the conditioned random degree sequences of Lemma~\ref{lem:degrees}: the simplicity probability tends to $\exp(-\nu/2 - \nu^2/4) > 0$, so any event holding with high probability in the conditioned pairing model continues to hold after conditioning on simplicity.
+
+\section{Counting clean centers and proof of Theorem~\ref{thm:main}}\label{sec:count}
+
+\begin{lemma}[Linear density of clean centers]\label{lem:stars}
+Let deterministic degree sequences satisfy $L/n \to \mu > 0$, $N/n \to p > 0$ (where $N = \#\{i : d_i = 3\}$), and $\Delta = O(\log n)$. Let $Y$ be the number of clean centers in a uniform pairing of the $L$ half-edges. Then
+\begin{equation}\label{eq:gamma}
+\frac{Y}{n} \xrightarrow{\PP} \frac{27 p^4}{\mu^3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X$ count degree-$3$ vertices whose three stubs pair to stubs of three distinct other degree-$3$ vertices. Fixing an ordering of the three stubs at each candidate center, choosing three ordered distinct degree-$3$ neighbors and one of their three stubs each yields $27 \fall{N - 1}{3}$ choices, each realized with probability $D_3(L)^{-1}$, so
+\begin{equation}\label{eq:EX}
+\EE[X] = \frac{27 N \fall{N - 1}{3}}{D_3(L)} = \frac{27 p^4}{\mu^3} n + o(n).
+\end{equation}
+For ordered pairs of centers whose four-vertex stars are vertex-disjoint, the exact contribution to $\EE[X(X - 1)]$ is
+\begin{equation}\label{eq:disjoint}
+B = \frac{3^6 N(N - 1)\fall{N - 2}{6}}{D_6(L)}.
+\end{equation}
+Any second star intersecting a fixed realized star must have its center at distance $1$ or $2$ from the first center along degree-$3$ vertices, giving at most $3 + 3 \cdot 2 = 9$ intersecting centers; hence $0 \le \EE[X(X - 1)] - B \le 9 N$. Expanding the fixed-length factorials in~\eqref{eq:EX}--\eqref{eq:disjoint} with $N = \Theta(n)$ and $L = \Theta(n)$ gives $B - (\EE X)^2 = O(n)$, so $\Var(X) = O(n)$ and $X/n \xrightarrow{\PP} 27 p^4 / \mu^3$.
+
+Conditional on a star counted by $X$, expose the two remaining stubs at each of its three leaves sequentially for $j = 0, \dots, 5$, stopping at any collision with the $4 + j$ already discovered vertices. At step $j$, the partner is uniform among $L - 7 - 2j$ stubs, of which at most $(4 + j)\Delta$ belong to discovered vertices. Summing $\sum_{j = 0}^5 (4 + j) = 39$ gives, for $L > 17$,
+\begin{equation}\label{eq:collision}
+\PP(\text{star is not clean} \mid \text{star occurs}) \le \sum_{j = 0}^5 \frac{(4 + j)\Delta}{L - 7 - 2j} \le \frac{39 \Delta}{L - 17}.
+\end{equation}
+Therefore $\EE[X - Y] \le \EE[X]\, \frac{39 \Delta}{L - 17} = O(\log n)$, so $(X - Y)/n \xrightarrow{\PP} 0$ by Markov's inequality, proving~\eqref{eq:gamma}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For fixed $c > 3/2$, combining Lemmas~\ref{lem:degrees} and~\ref{lem:stars} (via a subsequence argument for the random degree sequence) yields $Y/n \xrightarrow{\PP} \gamma(c) := 27 p_3^4 / (2c)^3 > 0$ in the conditioned pairing model. By Lemma~\ref{lem:simple}, simplicity has probability bounded away from $0$, so $Y/n \xrightarrow{\PP} \gamma(c) > 0$ persists after conditioning on simplicity, i.e., in the uniform model $\mathcal{G}^{\ge 3}_{n, m}$. Hence $Y \ge 1$ with high probability, and Lemma~\ref{lem:forcing} supplies the desired three-edge matching $M$.
+
+When $c = 3/2$ and $n$ is even, taking $d_i \equiv 3$ deterministically gives $N = n$, $L = 3n$, $\mu = 3$, $\nu = 2$, simplicity probability tending to $e^{-2} > 0$, and $\gamma(3/2) = 1$, so Lemmas~\ref{lem:simple} and~\ref{lem:stars} apply directly. Finally, whenever $G$ is Hamiltonian and admits such a matching $M$, the empty deletion gives $R(G) \ge 0$ while $M$ forces $R(G) < 1$, whence $\PP(R(G) = 0) \to 1$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_truncated_poisson_density.pdf}
+\caption{Exact limiting parameters for $3/2 \le c \le 10$ evaluated to 75 decimal digits. (a) Clean-center density $\gamma(c) = 27 p_3(c)^4 / (2c)^3$ on a logarithmic scale ($\gamma(3) \approx 2.15 \times 10^{-5}$, $\gamma(5) \approx 9.55 \times 10^{-11}$, $\gamma(10) \approx 1.93 \times 10^{-25}$). (b) Unique truncated-Poisson parameter $\lambda(c)$ solving~\eqref{eq:lambda}, with the cubic endpoint $c = 3/2$ at $\lambda = 0, p_3 = 1, \gamma = 1$.}
+\label{fig:density}
+\end{figure}
+
+\section{Finite enumerations, exact sampling, and open questions}\label{sec:checks}
+
+Three standalone Python scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}) evaluate finite enumerations and exact conditioned samples (Figures~\ref{fig:density}--\ref{fig:checks}):
+\begin{itemize}
+\item \emph{Exact labelled small-graph enumeration:} Across all $1885$ labelled simple graphs with $\delta \ge 3$ on $n \in \{4, 5, 6\}$ vertices (all Hamiltonian by Dirac's theorem), resilience counts are $(R = 0, 1, 2) = (0, 1, 0)$ for $n = 4$, $(15, 11, 0)$ for $n = 5$, and $(1302, 555, 1)$ for $n = 6$.
+\item \emph{Explicit witness and $2$-factor solvers:} On the $10$-vertex, $24$-edge Hamiltonian witness of Figure~\ref{fig:gadget}(a) (Hamilton cycle $0, 1, 4, 5, 8, 3, 9, 6, 7, 2, 0$), all eight outward matching deletions of Lemma~\ref{lem:forcing} are checked against exhaustive $\binom{21}{10} = 352716$ subset search, an integer blossom incidence-gadget solver (validated on all $1024$ graphs on $5$ vertices), and an independent binary edge-constraint solver (validated on all $33856$ simple graphs on $4, 5, 6$ vertices).
+\item \emph{Exact pairing identities and conditioned sampling:} Exhaustive enumeration confirms~\eqref{eq:EX} on all $10395$ cubic $4$-vertex pairings, $135135$ mixed-degree pairings, and all $21$ conditioned degree vectors at $(n, m) = (6, 10)$ (exact simplicity probability $549888/17782765$, equal weights across $537$ simple graphs). Using the exact integer recurrence $W(v, t) = \sum_{j = 0}^t \binom{3v + t}{3 + j} W(v - 1, t - j)$, an exact-law rejection sampler drew $480$ simple graphs across six $(n, m)$ pairs ($392$ containing a clean center; every selected three-edge matching passed the no-$2$-factor check).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_finite_checks_and_audit.pdf}
+\caption{Finite enumerations and exact conditioned samples. (a) Resilience distribution across all $1885$ labelled simple graphs with $\delta \ge 3$ on $n = 4, 5, 6$. (b) Exact finite checks ($10395$ cubic pairings, $1024$ incidence-gadget tests, $1249$ variance-bound checks, $537$ exact weight cancellations, and $33856$ independent $2$-factor solver comparisons). (c) Exact-law conditioned samples ($80$ graphs per $(n, m)$, seed $2870419$) showing clean-center counts.}
+\label{fig:checks}
+\end{figure}
+
+Several questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \emph{Proportional local resilience.} Because every vertex touched by $M$ has degree at least $3$ and loses only $1$ edge, Theorem~\ref{thm:main} shows that proportional resilience cannot exceed $1/3$. Determining the sharp typical proportional resilience of $\mathcal{G}^{\ge 3}_{n, m}$ for fixed $c > 3/2$ remains open.
+\item \emph{Growing average degree and full Hamiltonicity range.} Theorem~\ref{thm:main} fixes $c > 3/2$ as $n \to \infty$ (where $\gamma(c)$ decays rapidly with $c$, Figure~\ref{fig:density}). Determining the uniform resilience transition when $c = c(n) \to \infty$ and closing the gap between $c > 3/2$ and the sufficient Hamiltonicity threshold $c > 2.662\ldots$~\cite{AF2020} remain open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on Problem~5 of Frieze's survey~\cite{Frieze2026}, the truncated-Poisson and Hamiltonicity framework of Anastos and Frieze~\cite{AF2020}, and Janson's simplicity asymptotics~\cite{Janson2009}. It also acknowledges the prior forced-edge degree-two obstruction of Llagostera, L\'opez, and Comas~\cite{LLC2021} and the regular-graph resilience analysis of Condon, Espuny D\'iaz, Gir\~ao, K\"uhn, and Osthus~\cite{CEGKO2021} (which already covered cubic non-resilience), explicitly distinguishing those prior results from the clean-center linear-density theorem across every fixed $c > 3/2$ proved here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/matching-obstruction-hamiltonicity-resilience-min-degree-three}
+archive the LaTeX source files, vector figures, verification outputs, and all three Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{Frieze2026,AF2020,CEGKO2021,Janson2009}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including $K_4$ refuting an unqualified cubic-star lemma and odd-$n$ infeasibility at $c = 3/2$), exact-arithmetic enumeration scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate strengthenings (such as dropping the ten-distinct-vertices condition or asserting proportional resilience bounds beyond $1/3$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact integer and rational arithmetic (tolerance $0$) across 33856 simple-graph $2$-factor cases ($4 \le n \le 6$), 10395 cubic pairings, 135135 mixed-degree pairings, 1885 minimum-degree-three resilience enumerations, and 121 gadget variants (968 matching deletions), alongside 75-digit parameter evaluations ($3/2 \le c \le 10$, tolerance $10^{-50}$) and 480 exact-law conditioned samples across $12 \le n \le 32$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$\mathcal{G}^{\ge 3}_{n, m}, n, m, c$ & Simple graphs with $\delta \ge 3$, vertex count, edge count $\lfloor cn \rfloor$, density & Section~\ref{sec:intro} \\
+$R(F), M, \Delta(H)$ & Uniform integer local Hamiltonicity resilience, 3-edge matching, max degree & Section~\ref{sec:intro} \\
+$v, u_i, x_i, y_i, z_i$ & Clean center, its three degree-$3$ neighbors, outward endpoints, matching tips & Lemma~\ref{lem:forcing} \\
+$D, \lambda, f_j(z), \mu, p_3, \nu$ & Truncated Poisson degree, parameter, tail sum, mean $2c$, $\PP(D=3)$, $\EE[D(D-1)]/\mu$ & Section~\ref{sec:degrees} \\
+$L, N, \Delta, \phi(t)$ & Total half-edges $2m$, count of degree-$3$ vertices, max degree, ch.f. of $D$ & Section~\ref{sec:degrees} \\
+$Z, a_i, A, \tau$ & Loop + double-edge count, $\binom{d_i}{2}$, $\sum a_i$, simplicity exponent $\nu/2 + \nu^2/4$ & Section~\ref{sec:simple} \\
+$D_k(L), \fall{a}{k}$ & Odd-pairing product $\prod_{j=0}^{k-1}(L - 2j - 1)$, falling factorial & Section~\ref{sec:simple} \\
+$X, Y, B, \gamma(c)$ & Degree-$3$ star count, clean-center count, disjoint-star pairs, $27 p_3^4 / (2c)^3$ & Section~\ref{sec:count} \\
+$W(v, t)$ & Exact degree-allocation count for conditioned sampling recurrence & Section~\ref{sec:checks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AF2020}
+M. Anastos and A. Frieze,
+\emph{Hamilton cycles in random graphs with minimum degree at least 3: an improved analysis},
+Random Structures Algorithms 57 (2020), 865--878.
+
+\bibitem{CEGKO2021}
+P. Condon, A. Espuny D\'iaz, A. Gir\~ao, D. K\"uhn, and D. Osthus,
+\emph{Dirac's theorem for random regular graphs},
+Combin. Probab. Comput. 30 (2021), 17--36.
+
+\bibitem{Frieze2026}
+A. Frieze,
+\emph{Hamilton cycles in random graphs: a bibliography},
+arXiv:1901.07139v28, 2026.
+
+\bibitem{Janson2009}
+S. Janson,
+\emph{The probability that a random multigraph is simple},
+Combin. Probab. Comput. 18 (2009), 205--225, doi:10.1017/S0963548308009644.
+
+\bibitem{LLC2021}
+P. Llagostera, N. L\'opez, and C. Comas,
+\emph{Network reliability in hamiltonian graphs},
+Discrete Optim. 41 (2021), 100645, doi:10.1016/j.disopt.2021.100645.
+
+\bibitem{Montgomery2019}
+R. Montgomery,
+\emph{Hamiltonicity in random graphs is born resilient},
+J. Combin. Theory Ser. B 139 (2019), 316--341, arXiv:1710.00505.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
