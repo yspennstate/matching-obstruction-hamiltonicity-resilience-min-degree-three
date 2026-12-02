@@ -1,6 +1,6 @@
 # A matching obstruction to Hamiltonicity resilience in minimum-degree-three graphs
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 Let $G$ be drawn uniformly from the set $\mathcal{G}^{\ge 3}_{n, m}$ of simple labelled graphs on $n$ vertices with $m = \lfloor c n \rfloor$ edges and minimum degree at least $3$, where $c > 3/2$ is fixed (or $c = 3/2$ along even $n$). We prove that with high probability $G$ contains a three-edge matching $M$ such that $\delta(G - M) \ge 2$ while $G - M$ has no spanning $2$-factor (hence no Hamilton cycle). Consequently, whenever $G$ is Hamiltonian with high probability, its uniform integer local Hamiltonicity resilience equals $0$ with high probability.
